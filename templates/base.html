@@ -3,7 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Python & AI Core{% endblock %}</title>
+    <title>{% block title %}NeuralNet | Tech & AI Concepts{% endblock %}</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="{% block meta_description %}Learn Python, AI, and modern Web Frameworks with clear, easy-to-understand explanations.{% endblock %}">
+    <link rel="canonical" href="{% block canonical_url %}{{ request.build_absolute_uri }}{% endblock %}">
+    
+    <!-- OpenGraph (Social Sharing) -->
+    <meta property="og:site_name" content="NeuralNet">
+    {% block og_tags %}
+    <meta property="og:title" content="NeuralNet | Tech & AI Concepts">
+    <meta property="og:description" content="Learn Python, AI, and modern Web Frameworks with clear, easy-to-understand explanations.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ request.build_absolute_uri }}">
+    {% endblock %}
     <!-- Google Fonts: Outfit for striking headers, Inter for flawless readability -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
