@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <div class="mb-12">
+        <div class="flex items-center gap-3 mb-6">
+            <span class="px-3 py-1 bg-accent/10 text-accent font-bold text-xs uppercase tracking-wide rounded-full">{{ article.category.name }}</span>
+            <span class="text-text-muted text-sm font-medium">{{ article.reading_time_minutes }} Min Read</span>
+            <span class="text-text-muted text-sm font-medium">&bull; {{ article.created_at|date:"M d, Y" }}</span>
+        </div>
+        <h1 class="text-[3.2rem] mb-6 tracking-tight leading-tight">{{ article.title }}</h1>
+        <p class="text-xl text-text-muted leading-relaxed max-w-3xl">{{ article.summary }}</p>
+    </div>
+
+    <div class="text-[1.15rem] text-text-muted space-y-6 max-w-3xl article-content">
+        {{ article.content|safe }}
+    </div>
+
+    <div class="mt-16 pt-8 border-t border-border-soft">
+        <a href="/" class="inline-flex items-center gap-2 px-6 py-3 rounded-full font-semibold text-[0.95rem] text-text-muted bg-bg-sidebar border border-border-soft transition-colors duration-300 hover:bg-slate-100 hover:text-text-main">
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+            Back to Home
+        </a>
+    </div>
+{% endblock %}

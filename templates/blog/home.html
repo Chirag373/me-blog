@@ -64,7 +64,7 @@
             {% for article in recent_articles %}
             <div class="bg-white border border-border-soft p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
                 <div class="text-xs text-accent font-bold uppercase tracking-wider mb-2">{{ article.category.name }}</div>
-                <h4 class="text-xl font-bold text-text-main mb-2"><a href="#" class="hover:text-accent transition-colors">{{ article.title }}</a></h4>
+                <h4 class="text-xl font-bold text-text-main mb-2"><a href="{{ article.get_absolute_url }}" class="hover:text-accent transition-colors">{{ article.title }}</a></h4>
                 <p class="text-base m-0 text-text-muted line-clamp-2">{{ article.summary }}</p>
                 <div class="mt-4 text-sm text-text-muted">{{ article.reading_time_minutes }} min read &bull; {{ article.created_at|date:"M d" }}</div>
             </div>
