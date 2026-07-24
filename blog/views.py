@@ -1,4 +1,5 @@
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, render
+
 from . import services
 
 def home(request):
@@ -14,8 +15,6 @@ def home(request):
         'recent_articles': recent_articles,
     }
     return render(request, 'blog/home.html', context)
-
-from django.shortcuts import get_object_or_404
 
 def article_detail(request, slug):
     article = get_object_or_404(services.Article, slug=slug, is_published=True)
