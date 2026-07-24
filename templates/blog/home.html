@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block extra_head %}
+<!-- Optional custom animations that are too complex for raw utility classes -->
+<style type="text/tailwindcss">
+    @theme {
+        --animate-smooth-reveal: smoothReveal 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        
+        @keyframes smoothReveal {
+            0% {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+    {% if featured_article %}
+    <!-- Article Header -->
+    <div class="mb-12 animate-smooth-reveal">
+        <div class="flex items-center gap-3 mb-6">
+            <span class="px-3 py-1 bg-accent/10 text-accent font-bold text-xs uppercase tracking-wide rounded-full">{{ featured_article.category.name }}</span>
+            <span class="text-text-muted text-sm font-medium">{{ featured_article.reading_time_minutes }} Min Read</span>
+            <span class="text-text-muted text-sm font-medium">&bull; {{ featured_article.created_at|date:"M d, Y" }}</span>
+        </div>
+        <h1 class="text-[3.2rem] mb-6 tracking-tight leading-tight">{{ featured_article.title }}</h1>
+        <p class="text-xl text-text-muted leading-relaxed max-w-3xl">{{ featured_article.summary }}</p>
+    </div>
+
+    <!-- Article Body -->
+    <div class="animate-smooth-reveal opacity-0 [animation-delay:100ms] text-[1.15rem] text-text-muted space-y-6 max-w-3xl article-content">
+        {{ featured_article.content|safe }}
+    </div>
+
+    <!-- Related Reading / Action Area -->
+    <div class="flex flex-col sm:flex-row justify-between items-center mt-16 pt-8 border-t border-border-soft animate-smooth-reveal opacity-0 [animation-delay:200ms] gap-4">
+        <div class="text-sm text-text-muted">
+            Share this article: 
+            <a href="#" class="text-accent hover:underline font-medium ml-2">Twitter</a> &bull; 
+            <a href="#" class="text-accent hover:underline font-medium ml-1">LinkedIn</a>
+        </div>
+        <a href="#" class="inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-bold text-[0.95rem] bg-accent text-white shadow-lg shadow-accent/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent-hover hover:shadow-xl hover:shadow-accent/35 w-full sm:w-auto justify-center">
+            Explore More Articles
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+        </a>
+    </div>
+    {% else %}
+    <div class="text-center py-20">
+        <h2 class="text-2xl font-bold text-text-main mb-4">No articles found!</h2>
+        <p class="text-text-muted">Head over to the Django admin panel to publish your first article and mark it as featured.</p>
+    </div>
+    {% endif %}
+
+    {% if recent_articles %}
+    <div class="mt-20 pt-10 border-t border-border-soft">
+        <h3 class="text-2xl font-bold text-text-main mb-8 font-outfit">Recent Articles</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {% for article in recent_articles %}
+            <div class="bg-white border border-border-soft p-6 rounded-2xl shadow-sm hover:shadow-md transition-shadow">
+                <div class="text-xs text-accent font-bold uppercase tracking-wider mb-2">{{ article.category.name }}</div>
+                <h4 class="text-xl font-bold text-text-main mb-2"><a href="#" class="hover:text-accent transition-colors">{{ article.title }}</a></h4>
+                <p class="text-base m-0 text-text-muted line-clamp-2">{{ article.summary }}</p>
+                <div class="mt-4 text-sm text-text-muted">{{ article.reading_time_minutes }} min read &bull; {{ article.created_at|date:"M d" }}</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+{% endblock %}
